@@ -13,8 +13,8 @@ const makeCommits = (n) => {
 
     // Generate random date between August 2nd and September 4th of current year
     const currentYear = moment().year();
-    const startDate = moment(`${currentYear}-10-23`);
-    const endDate = moment(`${currentYear}-11-25`);
+    const startDate = moment(`${currentYear}-12-03`);
+    const endDate = moment(`${currentYear}-12-16`);
     
     // Generate random days between the two dates
     const daysDiff = endDate.diff(startDate, 'days');
