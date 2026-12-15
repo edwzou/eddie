@@ -1,0 +1,32 @@
+name: Daily commit
+
+on:
+  schedule:
+    # 18:00 UTC is noon in Edmonton (UTC-6). GitHub may start scheduled runs late.
+    - cron: "0 18 * * *"
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Edmonton
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # Commits only count toward your contribution graph if they use your
+      # GitHub email, so reuse the author of the latest commit.
+      - name: Commit as the repo owner
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+
+      - name: Make today's commits and push
+        run: node index.js
