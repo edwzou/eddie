@@ -1,4 +1,4 @@
-// Makes 1-2 commits per day, each dated at a random time around midday.
+// Makes 0-2 commits per day (chosen at random), each dated at a random time around midday.
 //
 //   node index.js                                 today only (what GitHub Actions runs)
 //   node index.js --from 2026-09-28 --to 2026-12-14   every day in the range, inclusive
@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
 const DATA_PATH = "./data.json";
-const MIN_PER_DAY = 1;
+const MIN_PER_DAY = 0;
 const MAX_PER_DAY = 2;
 
 const args = process.argv.slice(2);
