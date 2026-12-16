@@ -21,12 +21,12 @@ jobs:
         with:
           node-version: 24
 
-      # Commits only count toward your contribution graph if they use your
-      # GitHub email, so reuse the author of the latest commit.
+      # Commits only count toward your contribution graph if they use an email
+      # that is verified on your GitHub account.
       - name: Commit as the repo owner
         run: |
-          git config user.name "$(git log -1 --format=%an)"
-          git config user.email "$(git log -1 --format=%ae)"
+          git config user.name "Edward Zou"
+          git config user.email "zennteam@gmail.com"
 
       - name: Make today's commits and push
         run: node index.js
